@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMDC Internal Medicine - Part 1</title>
+    <style>
+        :root { --primary: #004a99; --success: #28a745; --danger: #dc3545; --bg: #f4f7f9; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+        .container { max-width: 850px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .header-status { position: sticky; top: 0; background: white; z-index: 1000; border-bottom: 4px solid var(--primary); padding: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        #timer { font-size: 1.4em; font-weight: bold; color: var(--danger); }
+        #score-summary { font-size: 1.2em; font-weight: bold; color: var(--primary); display: none; }
+        .question-card { border: 1px solid #ddd; padding: 20px; margin-bottom: 25px; border-radius: 8px; background: #fff; }
+        .category-tag { font-size: 0.75em; font-weight: bold; color: var(--primary); text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .options-list { list-style: none; padding: 0; }
+        .option-item { display: flex; align-items: center; background: #f8f9fa; margin: 10px 0; padding: 15px; border-radius: 6px; border: 1px solid #eee; cursor: pointer; }
+        .option-item:hover { background: #eef2f7; border-color: var(--primary); }
+        .option-item input { margin-right: 15px; width: 20px; height: 20px; cursor: pointer; }
+        .option-item label { width: 100%; cursor: pointer; display: block; }
+        .feedback { 
+    display: none; 
+    margin-top: 15px; 
+    padding: 15px; 
+    border-radius: 5px; 
+    font-weight: bold; 
+    border-left: 5px solid #000;
+}
+        .btn-submit { width: 100%; background: var(--primary); color: white; padding: 20px; border: none; border-radius: 8px; font-size: 1.2em; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-status">
+        <div id="timer">Time Remaining: 90:00</div>
+        <div id="score-summary">Mark: -- / 100</div>
+    </div>
+
+    <h1>RMDC Surgery: Practice Dr Christella Tuyisenge (1-50)</h1>
+    <form id="quizForm">
+       <div class="question-card">
+            <span class="category-tag">Trauma | ATLS</span>
+            <p><strong>1. What is the first priority in the primary survey of a trauma patient?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q1" value="A" id="s1a"><label for="s1a">A) Circulation and hemorrhage control</label></div>
+                <div class="option-item"><input type="radio" name="q1" value="B" id="s1b"><label for="s1b">B) Airway maintenance with cervical spine protection</label></div>
+                <div class="option-item"><input type="radio" name="q1" value="C" id="s1c"><label for="s1c">C) Breathing and ventilation</label></div>
+                <div class="option-item"><input type="radio" name="q1" value="D" id="s1d"><label for="s1d">D) Exposure and environment</label></div>
+            </div>
+            <div id="feedback1" class="feedback">Answer: B. Airway is always first.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Acute Abdomen</span>
+            <p><strong>2. Which physical sign is most suggestive of Acute Appendicitis?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q2" value="A" id="s2a"><label for="s2a">A) Murphy’s Sign</label></div>
+                <div class="option-item"><input type="radio" name="q2" value="B" id="s2b"><label for="s2b">B) McBurney’s Point tenderness</label></div>
+                <div class="option-item"><input type="radio" name="q2" value="C" id="s2c"><label for="s2c">C) Grey Turner’s Sign</label></div>
+                <div class="option-item"><input type="radio" name="q2" value="D" id="s2d"><label for="s2d">D) Cullen’s Sign</label></div>
+            </div>
+            <div id="feedback2" class="feedback">Answer: B</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Urology</span>
+            <p><strong>3. What is the gold standard investigation for suspected Renal Colic (Kidney Stones)?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q3" value="A" id="s3a"><label for="s3a">A) Ultrasound Abdomen</label></div>
+                <div class="option-item"><input type="radio" name="q3" value="B" id="s3b"><label for="s3b">B) Abdominal X-ray (KUB)</label></div>
+                <div class="option-item"><input type="radio" name="q3" value="C" id="s3c"><label for="s3c">C) Non-contrast CT Abdomen/Pelvis</label></div>
+                <div class="option-item"><input type="radio" name="q3" value="D" id="s3d"><label for="s3d">D) MRI</label></div>
+            </div>
+            <div id="feedback3" class="feedback">Answer: C</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Chest</span>
+            <p><strong>4. Immediate management for a Tension Pneumothorax?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q4" value="A" id="s4a"><label for="s4a">A) Chest X-ray</label></div>
+                <div class="option-item"><input type="radio" name="q4" value="B" id="s4b"><label for="s4b">B) Needle decompression (2nd intercostal space)</label></div>
+                <div class="option-item"><input type="radio" name="q4" value="C" id="s4c"><label for="s4c">C) Intubation</label></div>
+                <div class="option-item"><input type="radio" name="q4" value="D" id="s4d"><label for="s4d">D) Pericardiocentesis</label></div>
+            </div>
+            <div id="feedback4" class="feedback">Answer: B</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Breast Surgery</span>
+            <p><strong>5. Most common benign breast tumor in young women?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q5" value="A" id="s5a"><label for="s5a">A) Fibroadenoma</label></div>
+                <div class="option-item"><input type="radio" name="q5" value="B" id="s5b"><label for="s5b">B) Breast Cyst</label></div>
+                <div class="option-item"><input type="radio" name="q5" value="C" id="s5c"><label for="s5c">C) Fat Necrosis</label></div>
+                <div class="option-item"><input type="radio" name="q5" value="D" id="s5d"><label for="s5d">D) Intraductal Papilloma</label></div>
+            </div>
+            <div id="feedback5" class="feedback">Answer: A</div>
+        </div>
+<div class="question-card">
+            <span class="category-tag">Acute Abdomen | Hard</span>
+            <p><strong>6. A 45-year-old female presents with RUQ pain, fever, and jaundice (Charcot’s Triad). What is the most likely diagnosis?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q6" value="A" id="q6a"><label for="q6a">A) Acute Cholecystitis</label></div>
+                <div class="option-item"><input type="radio" name="q6" value="B" id="q6b"><label for="q6b">B) Acute Cholangitis</label></div>
+                <div class="option-item"><input type="radio" name="q6" value="C" id="q6c"><label for="q6c">C) Biliary Colic</label></div>
+                <div class="option-item"><input type="radio" name="q6" value="D" id="q6d"><label for="q6d">D) Acute Pancreatitis</label></div>
+            </div>
+            <div id="feedback6" class="feedback">Answer: B. Charcot's Triad indicates an infection of the bile duct.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Burns</span>
+            <p><strong>7. Using the Rule of Nines, what is the estimated Burn Surface Area (BSA) for an adult with burns to the entire right arm and the anterior trunk?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q7" value="A" id="q7a"><label for="q7a">A) 18%</label></div>
+                <div class="option-item"><input type="radio" name="q7" value="B" id="q7b"><label for="q7b">B) 27%</label></div>
+                <div class="option-item"><input type="radio" name="q7" value="C" id="q7c"><label for="q7c">C) 36%</label></div>
+                <div class="option-item"><input type="radio" name="q7" value="D" id="q7d"><label for="q7d">D) 9%</label></div>
+            </div>
+            <div id="feedback7" class="feedback">Answer: B. (Arm = 9% + Anterior Trunk = 18%) = 27%.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">GI Surgery | Medium</span>
+            <p><strong>8. What is the most common cause of Small Bowel Obstruction (SBO) in patients with a history of previous abdominal surgery?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q8" value="A" id="q8a"><label for="q8a">A) Hernias</label></div>
+                <div class="option-item"><input type="radio" name="q8" value="B" id="q8b"><label for="q8b">B) Malignancy</label></div>
+                <div class="option-item"><input type="radio" name="q8" value="C" id="q8c"><label for="q8c">C) Adhesions</label></div>
+                <div class="option-item"><input type="radio" name="q8" value="D" id="q8d"><label for="q8d">D) Volvulus</label></div>
+            </div>
+            <div id="feedback8" class="feedback">Answer: C</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Head Injury</span>
+            <p><strong>9. A "Lucid Interval" followed by rapid neurological deterioration is classic for which type of intracranial hemorrhage?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q9" value="A" id="q9a"><label for="q9a">A) Subdural Hematoma</label></div>
+                <div class="option-item"><input type="radio" name="q9" value="B" id="q9b"><label for="q9b">B) Subarachnoid Hemorrhage</label></div>
+                <div class="option-item"><input type="radio" name="q9" value="C" id="q9c"><label for="q9c">C) Epidural Hematoma</label></div>
+                <div class="option-item"><input type="radio" name="q9" value="D" id="q9d"><label for="q9d">D) Intracerebral Hemorrhage</label></div>
+            </div>
+            <div id="feedback9" class="feedback">Answer: C. Associated with injury to the middle meningeal artery.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Vascular Surgery | Medium</span>
+            <p><strong>10. Which of the following is NOT part of Virchow’s Triad for Deep Vein Thrombosis (DVT)?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q10" value="A" id="q10a"><label for="q10a">A) Stasis of blood flow</label></div>
+                <div class="option-item"><input type="radio" name="q10" value="B" id="q10b"><label for="q10b">B) Endothelial injury</label></div>
+                <div class="option-item"><input type="radio" name="q10" value="C" id="q10c"><label for="q10c">C) Hypercoagulability</label></div>
+                <div class="option-item"><input type="radio" name="q10" value="D" id="q10d"><label for="q10d">D) Hypertension</label></div>
+            </div>
+            <div id="feedback10" class="feedback">Answer: D</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Urology | Hard</span>
+            <p><strong>11. A 70-year-old man presents with painless gross hematuria. What is the most important diagnosis to exclude?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q11" value="A" id="q11a"><label for="q11a">A) Urinary Tract Infection</label></div>
+                <div class="option-item"><input type="radio" name="q11" value="B" id="q11b"><label for="q11b">B) Bladder Cancer</label></div>
+                <div class="option-item"><input type="radio" name="q11" value="C" id="q11c"><label for="q11c">C) Benign Prostatic Hyperplasia (BPH)</label></div>
+                <div class="option-item"><input type="radio" name="q11" value="D" id="q11d"><label for="q11d">D) Nephrolithiasis</label></div>
+            </div>
+            <div id="feedback11" class="feedback">Answer: B. Painless hematuria in the elderly is cancer until proven otherwise.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Orthopedics | Easy</span>
+            <p><strong>12. What is the most common direction of a Shoulder Dislocation?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q12" value="A" id="q12a"><label for="s12a">A) Posterior</label></div>
+                <div class="option-item"><input type="radio" name="q12" value="B" id="q12b"><label for="s12b">B) Anterior</label></div>
+                <div class="option-item"><input type="radio" name="q12" value="C" id="q12c"><label for="s12c">C) Superior</label></div>
+                <div class="option-item"><input type="radio" name="q12" value="D" id="q12d"><label for="s12d">D) Inferior</label></div>
+            </div>
+            <div id="feedback12" class="feedback">Answer: B</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">General Surgery | Medium</span>
+            <p><strong>13. Which electrolyte abnormality is most commonly seen in a patient with prolonged vomiting due to Pyloric Stenosis?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q13" value="A" id="q13a"><label for="q13a">A) Hyperkalemic Metabolic Acidosis</label></div>
+                <div class="option-item"><input type="radio" name="q13" value="B" id="q13b"><label for="q13b">B) Hypokalemic Hypochloremic Metabolic Alkalosis</label></div>
+                <div class="option-item"><input type="radio" name="q13" value="C" id="q13c"><label for="q13c">C) Hypernatremia</label></div>
+                <div class="option-item"><input type="radio" name="q13" value="D" id="q13d"><label for="q13d">D) Hyponatremic Metabolic Acidosis</label></div>
+            </div>
+            <div id="feedback13" class="feedback">Answer: B</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Abdomen</span>
+            <p><strong>14. In a hemodynamically unstable patient with blunt abdominal trauma, what is the initial investigation of choice?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q14" value="A" id="q14a"><label for="q14a">A) CT Abdomen</label></div>
+                <div class="option-item"><input type="radio" name="q14" value="B" id="q14b"><label for="q14b">B) Diagnostic Peritoneal Lavage (DPL)</label></div>
+                <div class="option-item"><input type="radio" name="q14" value="C" id="q14c"><label for="q14c">C) FAST scan (Ultrasound)</label></div>
+                <div class="option-item"><input type="radio" name="q14" value="D" id="q14d"><label for="q14d">D) Exploratory Laparotomy</label></div>
+            </div>
+            <div id="feedback14" class="feedback">Answer: C. Focused Assessment with Sonography for Trauma.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Acute Abdomen | Medium</span>
+            <p><strong>15. Which of the following is a component of the Alvarado Score for Appendicitis?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q15" value="A" id="q15a"><label for="q15a">A) Rebound tenderness</label></div>
+                <div class="option-item"><input type="radio" name="q15" value="B" id="q15b"><label for="q15b">B) Jaundice</label></div>
+                <div class="option-item"><input type="radio" name="q15" value="C" id="q15c"><label for="q15c">C) Diorrhea</label></div>
+                <div class="option-item"><input type="radio" name="q15" value="D" id="q15d"><label for="q15d">D) Hematuria</label></div>
+            </div>
+            <div id="feedback15" class="feedback">Answer: A</div>
+        </div>
+<div class="question-card">
+            <span class="category-tag">General Surgery | Medium</span>
+            <p><strong>16. A 60-year-old male develops a fever 24 hours after major abdominal surgery. What is the most likely cause?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q16" value="A" id="q16a"><label for="q16a">A) Urinary Tract Infection</label></div>
+                <div class="option-item"><input type="radio" name="q16" value="B" id="q16b"><label for="q16b">B) Wound Infection</label></div>
+                <div class="option-item"><input type="radio" name="q16" value="C" id="q16c"><label for="q16c">C) Pulmonary Atelectasis</label></div>
+                <div class="option-item"><input type="radio" name="q16" value="D" id="q16d"><label for="q16d">D) Deep Vein Thrombosis</label></div>
+            </div>
+            <div id="feedback16" class="feedback">Answer: C. Atelectasis is the most common cause of fever in the first 24-48 hours post-op.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Hernias | Easy</span>
+            <p><strong>17. Which type of hernia is most likely to result in strangulation?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q17" value="A" id="q17a"><label for="q17a">A) Indirect Inguinal Hernia</label></div>
+                <div class="option-item"><input type="radio" name="q17" value="B" id="q17b"><label for="q17b">B) Direct Inguinal Hernia</label></div>
+                <div class="option-item"><input type="radio" name="q17" value="C" id="q17c"><label for="q17c">C) Femoral Hernia</label></div>
+                <div class="option-item"><input type="radio" name="q17" value="D" id="q17d"><label for="q17d">D) Umbilical Hernia</label></div>
+            </div>
+            <div id="feedback17" class="feedback">Answer: C. Femoral hernias have a narrow neck and high risk of strangulation.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Urology | Medium</span>
+            <p><strong>18. A patient with a pelvic fracture has blood at the urethral meatus. What is the next best step in management?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q18" value="A" id="q18a"><label for="q18a">A) Immediate Foley catheterization</label></div>
+                <div class="option-item"><input type="radio" name="q18" value="B" id="q18b"><label for="q18b">B) Retrograde Urethrogram (RUG)</label></div>
+                <div class="option-item"><input type="radio" name="q18" value="C" id="q18c"><label for="q18c">C) Suprapubic Cystostomy</label></div>
+                <div class="option-item"><input type="radio" name="q18" value="D" id="q18d"><label for="q18d">D) IV Urogram</label></div>
+            </div>
+            <div id="feedback18" class="feedback">Answer: B. RUG is mandatory to exclude urethral injury before inserting a catheter.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Orthopedics</span>
+            <p><strong>19. Pain out of proportion to injury and pain on passive stretch of the toes in a patient with a tibial fracture suggests:</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q19" value="A" id="q19a"><label for="q19a">A) Nerve entrapment</label></div>
+                <div class="option-item"><input type="radio" name="q19" value="B" id="q19b"><label for="q19b">B) Osteomyelitis</label></div>
+                <div class="option-item"><input type="radio" name="q19" value="C" id="q19c"><label for="q19c">C) Compartment Syndrome</label></div>
+                <div class="option-item"><input type="radio" name="q19" value="D" id="q19d"><label for="q19d">D) Fat Embolism</label></div>
+            </div>
+            <div id="feedback19" class="feedback">Answer: C. This is a surgical emergency requiring fasciotomy.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Chest</span>
+            <p><strong>20. Beck's Triad (Muffled heart sounds, JVP distension, and Hypotension) is diagnostic of:</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q20" value="A" id="q20a"><label for="q20a">A) Tension Pneumothorax</label></div>
+                <div class="option-item"><input type="radio" name="q20" value="B" id="q20b"><label for="q20b">B) Cardiac Tamponade</label></div>
+                <div class="option-item"><input type="radio" name="q20" value="C" id="q20c"><label for="q20c">C) Massive Hemothorax</label></div>
+                <div class="option-item"><input type="radio" name="q20" value="D" id="q20d"><label for="q20d">D) Pulmonary Contusion</label></div>
+            </div>
+            <div id="feedback20" class="feedback">Answer: B</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">GI Surgery | Hard</span>
+            <p><strong>21. What is the most sensitive imaging modality for diagnosing Acute Pancreatitis?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q21" value="A" id="q21a"><label for="q21a">A) Plain Abdominal X-ray</label></div>
+                <div class="option-item"><input type="radio" name="q21" value="B" id="q21b"><label for="q21b">B) Ultrasound</label></div>
+                <div class="option-item"><input type="radio" name="q21" value="C" id="q21c"><label for="q21c">C) Contrast-enhanced CT Scan</label></div>
+                <div class="option-item"><input type="radio" name="q21" value="D" id="q21d"><label for="q21d">D) ERCP</label></div>
+            </div>
+            <div id="feedback21" class="feedback">Answer: C. Usually performed 48-72 hours after onset for best assessment of necrosis.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Neurosurgery | Easy</span>
+            <p><strong>22. What is the lowest possible score on the Glasgow Coma Scale (GCS)?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q22" value="A" id="q22a"><label for="q22a">A) 0</label></div>
+                <div class="option-item"><input type="radio" name="q22" value="B" id="q22b"><label for="q22b">B) 1</label></div>
+                <div class="option-item"><input type="radio" name="q22" value="C" id="q22c"><label for="q22c">C) 3</label></div>
+                <div class="option-item"><input type="radio" name="q22" value="D" id="q22d"><label for="q22d">D) 5</label></div>
+            </div>
+            <div id="feedback22" class="feedback">Answer: C. The range is 3 to 15.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">General Surgery | Medium</span>
+            <p><strong>23. Which of the following is the most common site of a Volvulus in the gastrointestinal tract?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q23" value="A" id="q23a"><label for="q23a">A) Cecum</label></div>
+                <div class="option-item"><input type="radio" name="q23" value="B" id="q23b"><label for="q23b">B) Sigmoid Colon</label></div>
+                <div class="option-item"><input type="radio" name="q23" value="C" id="q23c"><label for="q23c">C) Transverse Colon</label></div>
+                <div class="option-item"><input type="radio" name="q23" value="D" id="q23d"><label for="q23d">D) Stomach</label></div>
+            </div>
+            <div id="feedback23" class="feedback">Answer: B. High prevalence in areas with high-fiber diets.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Orthopedics | Hard</span>
+            <p><strong>24. In a patient with a "Fat Embolism Syndrome" after a femur fracture, which clinical sign is most characteristic?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q24" value="A" id="q24a"><label for="q24a">A) Jaundice</label></div>
+                <div class="option-item"><input type="radio" name="q24" value="B" id="q24b"><label for="q24b">B) Petechial rash on chest and axilla</label></div>
+                <div class="option-item"><input type="radio" name="q24" value="C" id="q24c"><label for="q24c">C) Hypertension</label></div>
+                <div class="option-item"><input type="radio" name="q24" value="D" id="q24d"><label for="q24d">D) Bradycardia</label></div>
+            </div>
+            <div id="feedback24" class="feedback">Answer: B. Occurs in about 20-50% of cases.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Hard</span>
+            <p><strong>25. What is the lethal triad of trauma?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q25" value="A" id="q25a"><label for="q25a">A) Hypertension, Tachycardia, Fever</label></div>
+                <div class="option-item"><input type="radio" name="q25" value="B" id="q25b"><label for="q25b">B) Acidosis, Coagulopathy, Hypothermia</label></div>
+                <div class="option-item"><input type="radio" name="q25" value="C" id="q25c"><label for="q25c">C) Anemia, Azotemia, Alkalosis</label></div>
+                <div class="option-item"><input type="radio" name="q25" value="D" id="q25d"><label for="q25d">D) Hypotension, Bradycardia, Hypoventilation</label></div>
+            </div>
+            <div id="feedback25" class="feedback">Answer: B</div>
+        </div>
+<div class="question-card">
+            <span class="category-tag">Endocrine Surgery | Hard</span>
+            <p><strong>26. After a Total Thyroidectomy, a patient develops hoarseness of voice. Which nerve was most likely injured?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q26" value="A" id="q26a"><label for="q26a">A) Superior Laryngeal Nerve</label></div>
+                <div class="option-item"><input type="radio" name="q26" value="B" id="q26b"><label for="q26b">B) Recurrent Laryngeal Nerve</label></div>
+                <div class="option-item"><input type="radio" name="q26" value="C" id="q26c"><label for="q26c">C) Vagus Nerve</label></div>
+                <div class="option-item"><input type="radio" name="q26" value="D" id="q26d"><label for="q26d">D) Glossopharyngeal Nerve</label></div>
+            </div>
+            <div id="feedback26" class="feedback">Answer: B. Bilateral injury can lead to airway obstruction.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Urology | Medium</span>
+            <p><strong>27. What is the most common type of Kidney Stone worldwide?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q27" value="A" id="q27a"><label for="q27a">A) Uric Acid stone</label></div>
+                <div class="option-item"><input type="radio" name="q27" value="B" id="q27b"><label for="q27b">B) Struvite stone</label></div>
+                <div class="option-item"><input type="radio" name="q27" value="C" id="q27c"><label for="q27c">C) Calcium Oxalate stone</label></div>
+                <div class="option-item"><input type="radio" name="q27" value="D" id="q27d"><label for="q27d">D) Cystine stone</label></div>
+            </div>
+            <div id="feedback27" class="feedback">Answer: C. These account for about 80% of all renal stones.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">General Surgery | Medium</span>
+            <p><strong>28. In a patient with suspected Boerhaave’s Syndrome (Esophageal perforation), what is the classic clinical triad?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q28" value="A" id="q28a"><label for="q28a">A) Mackler’s Triad (Vomiting, Chest pain, Subcutaneous emphysema)</label></div>
+                <div class="option-item"><input type="radio" name="q28" value="B" id="q28b"><label for="q28b">B) Virchow’s Triad</label></div>
+                <div class="option-item"><input type="radio" name="q28" value="C" id="q28c"><label for="q28c">C) Cushing’s Triad</label></div>
+                <div class="option-item"><input type="radio" name="q28" value="D" id="q28d"><label for="q28d">D) Whipple’s Triad</label></div>
+            </div>
+            <div id="feedback28" class="feedback">Answer: A</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Head Injury</span>
+            <p><strong>29. A GCS score of 8 or less is generally accepted as the threshold for:</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q29" value="A" id="q29a"><label for="q29a">A) Sending the patient home</label></div>
+                <div class="option-item"><input type="radio" name="q29" value="B" id="q29b"><label for="q29b">B) Performing a lumbar puncture</label></div>
+                <div class="option-item"><input type="radio" name="q29" value="C" id="q29c"><label for="q29c">C) Definitive airway management (Intubation)</label></div>
+                <div class="option-item"><input type="radio" name="q29" value="D" id="q29d"><label for="q29d">D) Giving IV antibiotics</label></div>
+            </div>
+            <div id="feedback29" class="feedback">Answer: C. "GCS of 8, intubate."</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Plastic Surgery | Easy</span>
+            <p><strong>30. Which layer is preserved in a Split-Thickness Skin Graft (STSG)?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q30" value="A" id="q30a"><label for="q30a">A) Epidermis and part of the Dermis</label></div>
+                <div class="option-item"><input type="radio" name="q30" value="B" id="q30b"><label for="q30b">B) Epidermis and entire Dermis</label></div>
+                <div class="option-item"><input type="radio" name="q30" value="C" id="q30c"><label for="q30c">C) Epidermis, Dermis, and Subcutaneous fat</label></div>
+                <div class="option-item"><input type="radio" name="q30" value="D" id="q30d"><label for="q30d">D) Only the Stratum Corneum</label></div>
+            </div>
+            <div id="feedback30" class="feedback">Answer: A</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">GI Surgery | Hard</span>
+            <p><strong>31. A "Sentinel Loop" on an abdominal X-ray is a localized ileus often associated with:</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q31" value="A" id="q31a"><label for="q31a">A) Acute Appendicitis</label></div>
+                <div class="option-item"><input type="radio" name="q31" value="B" id="q31b"><label for="q31b">B) Acute Pancreatitis</label></div>
+                <div class="option-item"><input type="radio" name="q31" value="C" id="q31c"><label for="q31c">C) Cholelithiasis</label></div>
+                <div class="option-item"><input type="radio" name="q31" value="D" id="q31d"><label for="q31d">D) Diverticulitis</label></div>
+            </div>
+            <div id="feedback31" class="feedback">Answer: B</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Urology | Medium</span>
+            <p><strong>32. Testicular torsion is most common in which age group?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q32" value="A" id="q32a"><label for="q32a">A) Infants under 1 year</label></div>
+                <div class="option-item"><input type="radio" name="q32" value="B" id="q32b"><label for="q32b">B) Adolescents (12-18 years)</label></div>
+                <div class="option-item"><input type="radio" name="q32" value="C" id="q32c"><label for="q32c">C) Men over 50</label></div>
+                <div class="option-item"><input type="radio" name="q32" value="D" id="q32d"><label for="q32d">D) Toddlers (2-4 years)</label></div>
+            </div>
+            <div id="feedback32" class="feedback">Answer: B. It is a surgical emergency requiring detorsion within 6 hours.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Orthopedics | Hard</span>
+            <p><strong>33. Which nerve is most commonly injured in a Mid-shaft Humerus fracture?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q33" value="A" id="q33a"><label for="q33a">A) Median Nerve</label></div>
+                <div class="option-item"><input type="radio" name="q33" value="B" id="q33b"><label for="q33b">B) Ulnar Nerve</label></div>
+                <div class="option-item"><input type="radio" name="q33" value="C" id="q33c"><label for="q33c">C) Radial Nerve</label></div>
+                <div class="option-item"><input type="radio" name="q33" value="D" id="q33d"><label for="q33d">D) Axillary Nerve</label></div>
+            </div>
+            <div id="feedback33" class="feedback">Answer: C. This often results in "Wrist Drop."</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">General Surgery | Medium</span>
+            <p><strong>34. What is the most common site for an Indirect Inguinal Hernia?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q34" value="A" id="q34a"><label for="q34a">A) Medial to the inferior epigastric vessels</label></div>
+                <div class="option-item"><input type="radio" name="q34" value="B" id="q34b"><label for="q34b">B) Lateral to the inferior epigastric vessels</label></div>
+                <div class="option-item"><input type="radio" name="q34" value="C" id="q34c"><label for="q34c">C) Below the inguinal ligament</label></div>
+                <div class="option-item"><input type="radio" name="q34" value="D" id="q34d"><label for="q34d">D) Through the femoral canal</label></div>
+            </div>
+            <div id="feedback34" class="feedback">Answer: B</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Head Injury</span>
+            <p><strong>35. Cushing’s Triad for increased intracranial pressure includes:</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q35" value="A" id="q35a"><label for="q35a">A) Tachycardia, Hypotension, Tachypnea</label></div>
+                <div class="option-item"><input type="radio" name="q35" value="B" id="q35b"><label for="q35b">B) Bradycardia, Hypertension, Irregular respirations</label></div>
+                <div class="option-item"><input type="radio" name="q35" value="C" id="q35c"><label for="q35c">C) Fever, Neck stiffness, Photophobia</label></div>
+                <div class="option-item"><input type="radio" name="q35" value="D" id="q35d"><label for="q35d">D) Hypotension, JVP distension, Muffled heart sounds</label></div>
+            </div>
+            <div id="feedback35" class="feedback">Answer: B</div>
+        </div>
+<div class="question-card">
+            <span class="category-tag">Oncology | Medium</span>
+            <p><strong>36. What is the most common site for distant metastasis of Colorectal Cancer?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q36" value="A" id="q36a"><label for="q36a">A) Lungs</label></div>
+                <div class="option-item"><input type="radio" name="q36" value="B" id="q36b"><label for="q36b">B) Liver</label></div>
+                <div class="option-item"><input type="radio" name="q36" value="C" id="q36c"><label for="q36c">C) Bone</label></div>
+                <div class="option-item"><input type="radio" name="q36" value="D" id="q36d"><label for="q36d">D) Brain</label></div>
+            </div>
+            <div id="feedback36" class="feedback">Answer: B. The venous drainage via the portal system leads directly to the liver.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Urology | Hard</span>
+            <p><strong>37. Which of the following is the definitive treatment for a "Paraphimosis"?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q37" value="A" id="q37a"><label for="q37a">A) Manual reduction or dorsal slit</label></div>
+                <div class="option-item"><input type="radio" name="q37" value="B" id="q37b"><label for="q37b">B) Watchful waiting</label></div>
+                <div class="option-item"><input type="radio" name="q37" value="C" id="q37c"><label for="q37c">C) Topical antibiotics</label></div>
+                <div class="option-item"><input type="radio" name="q37" value="D" id="q37d"><label for="q37d">D) Warm sitz baths</label></div>
+            </div>
+            <div id="feedback37" class="feedback">Answer: A. This is a surgical emergency to prevent glans ischemia.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">General Surgery | Easy</span>
+            <p><strong>38. What is the most common type of Hiatal Hernia?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q38" value="A" id="q38a"><label for="q38a">A) Paraesophageal</label></div>
+                <div class="option-item"><input type="radio" name="q38" value="B" id="q38b"><label for="q38b">B) Sliding hiatal hernia</label></div>
+                <div class="option-item"><input type="radio" name="q38" value="C" id="q38c"><label for="q38c">C) Combined</label></div>
+                <div class="option-item"><input type="radio" name="q38" value="D" id="q38d"><label for="q38d">D) Rolled</label></div>
+            </div>
+            <div id="feedback38" class="feedback">Answer: B. Accounts for about 95% of cases.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Pediatric Surgery | Medium</span>
+            <p><strong>39. A 3-week-old infant presents with non-bilious projectile vomiting and a palpable "olive-shaped" mass in the epigastrium. Diagnosis?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q39" value="A" id="q39a"><label for="q39a">A) Intussusception</label></div>
+                <div class="option-item"><input type="radio" name="q39" value="B" id="q39b"><label for="q39b">B) Duodenal Atresia</label></div>
+                <div class="option-item"><input type="radio" name="q39" value="C" id="q39c"><label for="q39c">C) Hypertrophic Pyloric Stenosis</label></div>
+                <div class="option-item"><input type="radio" name="q39" value="D" id="q39d"><label for="q39d">D) Malrotation with Volvulus</label></div>
+            </div>
+            <div id="feedback39" class="feedback">Answer: C</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Medium</span>
+            <p><strong>40. Which organ is most commonly injured in blunt abdominal trauma?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q40" value="A" id="q40a"><label for="q40a">A) Liver</label></div>
+                <div class="option-item"><input type="radio" name="q40" value="B" id="q40b"><label for="q40b">B) Spleen</label></div>
+                <div class="option-item"><input type="radio" name="q40" value="C" id="q40c"><label for="q40c">C) Small Intestine</label></div>
+                <div class="option-item"><input type="radio" name="q40" value="D" id="q40d"><label for="q40d">D) Pancreas</label></div>
+            </div>
+            <div id="feedback40" class="feedback">Answer: B. Though the liver is a close second.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Surgical Principles | Hard</span>
+            <p><strong>41. Which of the following describes a "Clean-Contaminated" surgical wound?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q41" value="A" id="q41a"><label for="q41a">A) Elective surgery with no entry into the GI or Respiratory tract</label></div>
+                <div class="option-item"><input type="radio" name="q41" value="B" id="q41b"><label for="q41b">B) Controlled entry into a hollow viscus without unusual contamination</label></div>
+                <div class="option-item"><input type="radio" name="q41" value="C" id="q41c"><label for="q41c">C) Traumatic wound with gross spillage</label></div>
+                <div class="option-item"><input type="radio" name="q41" value="D" id="q41d"><label for="q41d">D) Surgery on an infected area (Abscess)</label></div>
+            </div>
+            <div id="feedback41" class="feedback">Answer: B</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Urology | Medium</span>
+            <p><strong>42. What is the most common histological type of Prostate Cancer?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q42" value="A" id="q42a"><label for="q42a">A) Squamous cell carcinoma</label></div>
+                <div class="option-item"><input type="radio" name="q42" value="B" id="q42b"><label for="q42b">B) Transitional cell carcinoma</label></div>
+                <div class="option-item"><input type="radio" name="q42" value="C" id="q42c"><label for="q42c">C) Adenocarcinoma</label></div>
+                <div class="option-item"><input type="radio" name="q42" value="D" id="q42d"><label for="q42d">D) Sarcoma</label></div>
+            </div>
+            <div id="feedback42" class="feedback">Answer: C</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Pediatric Surgery | Hard</span>
+            <p><strong>43. "Current jelly stools" and a sausage-shaped mass in the abdomen are indicative of:</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q43" value="A" id="q43a"><label for="q43a">A) Meckel's Diverticulitis</label></div>
+                <div class="option-item"><input type="radio" name="q43" value="B" id="q43b"><label for="q43b">B) Intussusception</label></div>
+                <div class="option-item"><input type="radio" name="q43" value="C" id="q43c"><label for="q43c">C) Hirschsprung’s Disease</label></div>
+                <div class="option-item"><input type="radio" name="q43" value="D" id="q43d"><label for="q43d">D) Volvulus</label></div>
+            </div>
+            <div id="feedback43" class="feedback">Answer: B. Occurs when one segment of the bowel telescopes into another.</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Vascular Surgery | Medium</span>
+            <p><strong>44. The 6 P's of acute limb ischemia include Pain, Pallor, Pulselessness, Paresthesia, Paralysis, and...</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q44" value="A" id="q44a"><label for="q44a">A) Pyrexia</label></div>
+                <div class="option-item"><input type="radio" name="q44" value="B" id="q44b"><label for="q44b">B) Poikilothermia (Coldness)</label></div>
+                <div class="option-item"><input type="radio" name="q44" value="C" id="q44c"><label for="q44c">C) Petechiae</label></div>
+                <div class="option-item"><input type="radio" name="q44" value="D" id="q44d"><label for="q44d">D) Pruritus</label></div>
+            </div>
+            <div id="feedback44" class="feedback">Answer: B</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">General Surgery | Easy</span>
+            <p><strong>45. Which of the following is the most common cause of Acute Pancreatitis globally?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q45" value="A" id="q45a"><label for="q45a">A) Hypercalcemia</label></div>
+                <div class="option-item"><input type="radio" name="q45" value="B" id="q45b"><label for="q45b">B) Trauma</label></div>
+                <div class="option-item"><input type="radio" name="q45" value="C" id="q45c"><label for="q45c">C) Gallstones and Alcohol</label></div>
+                <div class="option-item"><input type="radio" name="q45" value="D" id="q45d"><label for="q45d">D) Scorpion sting</label></div>
+            </div>
+            <div id="feedback45" class="feedback">Answer: C</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Head & Neck | Medium</span>
+            <p><strong>46. Most common benign salivary gland tumor?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q46" value="A" id="q46a"><label for="q46a">A) Warthin’s tumor</label></div>
+                <div class="option-item"><input type="radio" name="q46" value="B" id="q46b"><label for="q46b">B) Pleomorphic Adenoma</label></div>
+                <div class="option-item"><input type="radio" name="q46" value="C" id="q46c"><label for="q46c">C) Mucoepidermoid Carcinoma</label></div>
+                <div class="option-item"><input type="radio" name="q46" value="D" id="q46d"><label for="q46d">D) Adenoid Cystic Carcinoma</label></div>
+            </div>
+            <div id="feedback46" class="feedback">Answer: B</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Oncology | Hard</span>
+            <p><strong>47. What is the tumor marker for Hepatocellular Carcinoma (HCC)?</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q47" value="A" id="q47a"><label for="q47a">A) CEA</label></div>
+                <div class="option-item"><input type="radio" name="q47" value="B" id="q47b"><label for="q47b">B) PSA</label></div>
+                <div class="option-item"><input type="radio" name="q47" value="C" id="q47c"><label for="q47c">C) Alpha-Fetoprotein (AFP)</label></div>
+                <div class="option-item"><input type="radio" name="q47" value="D" id="q47d"><label for="q47d">D) CA 19-9</label></div>
+            </div>
+            <div id="feedback47" class="feedback">Answer: C</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Trauma | Easy</span>
+            <p><strong>48. In the Glasgow Coma Scale, "Withdraws from pain" gives a motor score of:</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q48" value="A" id="q48a"><label for="q48a">A) 3</label></div>
+                <div class="option-item"><input type="radio" name="q48" value="B" id="q48b"><label for="q48b">B) 4</label></div>
+                <div class="option-item"><input type="radio" name="q48" value="C" id="q48c"><label for="q48c">C) 5</label></div>
+                <div class="option-item"><input type="radio" name="q48" value="D" id="q48d"><label for="q48d">D) 2</label></div>
+            </div>
+            <div id="feedback48" class="feedback">Answer: B. (6=Obeys, 5=Localizes, 4=Withdraws, 3=Abnormal flexion, 2=Extension).</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">General Surgery | Medium</span>
+            <p><strong>49. A "Meckel's Diverticulum" is a remnant of the:</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q49" value="A" id="q49a"><label for="q49a">A) Omphalomesenteric (Vitelline) duct</label></div>
+                <div class="option-item"><input type="radio" name="q49" value="B" id="q49b"><label for="q49b">B) Urachus</label></div>
+                <div class="option-item"><input type="radio" name="q49" value="C" id="q49c"><label for="q49c">C) Mullerian duct</label></div>
+                <div class="option-item"><input type="radio" name="q49" value="D" id="q49d"><label for="q49d">D) Wolffian duct</label></div>
+            </div>
+            <div id="feedback49" class="feedback">Answer: A</div>
+        </div>
+
+        <div class="question-card">
+            <span class="category-tag">Ethics | Easy</span>
+            <p><strong>50. Informed consent for surgery must be obtained by:</strong></p>
+            <div class="options-list">
+                <div class="option-item"><input type="radio" name="q50" value="A" id="q50a"><label for="q50a">A) The nurse in charge</label></div>
+                <div class="option-item"><input type="radio" name="q50" value="B" id="q50b"><label for="q50b">B) The hospital administrator</label></div>
+                <div class="option-item"><input type="radio" name="q50" value="C" id="q50c"><label for="q50c">C) The surgeon performing the procedure (or a qualified deputy)</label></div>
+                <div class="option-item"><input type="radio" name="q50" value="D" id="q50d"><label for="q50d">D) The patient's family only</label></div>
+            </div>
+            <div id="feedback50" class="feedback">Answer: C. It is a professional and legal duty of the performing surgeon.</div>
+        </div>
+             <button type="button" id="submitBtn" class="btn-submit" onclick="gradeQuiz()">SUBMIT AND SHOW MARK</button>
+    </form>
+</div>
+
+<script>
+    let time = 5400; // 90 minutes in seconds 
+    const timerDisplay = document.getElementById('timer');
+    const timerInterval = setInterval(() => {
+        let mins = Math.floor(time / 60);
+        let secs = time % 60;
+        timerDisplay.innerHTML = `Time Remaining: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        if (time <= 0) { clearInterval(timerInterval); gradeQuiz(); }
+        time--;
+    }, 1000);
+
+    const answers = {
+        // Block 1: 1-10
+        q1: "B", q2: "B", q3: "C", q4: "B", q5: "A",
+        q6: "B", q7: "B", q8: "C", q9: "C", q10: "D",
+        // Block 2: 11-20
+        q11: "B", q12: "B", q13: "B", q14: "C", q15: "A",
+        q16: "C", q17: "C", q18: "B", q19: "C", q20: "B",
+        // Block 3: 21-30
+        q21: "C", q22: "C", q23: "B", q24: "B", q25: "B",
+        q26: "B", q27: "C", q28: "A", q29: "C", q30: "A",
+        // Block 4: 31-40
+        q31: "B", q32: "B", q33: "C", q34: "B", q35: "B",
+        q36: "B", q37: "A", q38: "B", q39: "C", q40: "B",
+        // Block 5: 41-50
+        q41: "B", q42: "C", q43: "B", q44: "B", q45: "C",
+        q46: "B", q47: "C", q48: "B", q49: "A", q50: "C"
+    };
+
+    function gradeQuiz() {
+    clearInterval(timerInterval);
+    document.getElementById('submitBtn').disabled = true;
+    let score = 0;
+    let total = Object.keys(answers).length;
+
+    for (let id in answers) {
+        let num = id.substring(1); // Gets the number part, e.g., "1" from "q1"
+        let selected = document.querySelector(`input[name="${id}"]:checked`);
+        let fb = document.getElementById("feedback" + num);
+
+        if (fb) {
+            fb.style.display = "block"; // This reveals the answer!
+            
+            if (selected && selected.value === answers[id]) {
+                score++;
+                fb.style.background = "#d4edda"; // Green background
+                fb.style.color = "#155724";      // Dark green text
+                fb.innerHTML = "✓ Correct! The answer is " + answers[id];
+            } else {
+                fb.style.background = "#f8d7da"; // Red background
+                fb.style.color = "#721c24";      // Dark red text
+                fb.innerHTML = "✗ Incorrect. The correct answer is " + answers[id];
+            }
+        }
+    }
+
+    let mark = ((score / total) * 100).toFixed(1);
+    const summary = document.getElementById("score-summary");
+    summary.style.display = "block";
+    summary.innerHTML = `Final Score: ${mark}% (${score} out of ${total})`;
+    window.scrollTo(0, 0); // Jumps to top so you see your score immediately
+}
+</script>
+</body>
+</html>
